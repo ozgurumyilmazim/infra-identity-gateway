@@ -1,0 +1,19 @@
+http:
+  routers:
+    ollama:
+      rule: "Host(`${OLLAMA_EXT_FQDN}`)"
+      entryPoints:
+        - "webexternalunsecure"
+      middlewares:
+        - "dashboard-auth"
+      service: "ollama-service"
+
+  services:
+    ollama-service:
+      loadBalancer:
+        serversTransport: "unSecureTransport"
+        servers:
+          - url: "http://${OLLAMA_HOST}:${OLLAMA_PORT}"
+        passHostHeader: true
+        
+        
