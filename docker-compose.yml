@@ -7,9 +7,11 @@ services:
     container_name: traefik
     restart: unless-stopped
     entrypoint: [ "/entrypoint.sh" ]
-    env_file:
-      - ./.env
     environment:
+      - TZ=${TZ}
+      - TRUSTED_SUBNET=${TRUSTED_SUBNET}
+      - DOMAIN_EXT=${DOMAIN_EXT}
+      - ACME_EMAIL=${ACME_EMAIL}
       - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN}
       - CROWDSEC_BOUNCER_API_KEY=${CROWDSEC_BOUNCER_API_KEY}
     ports:
