@@ -5,7 +5,7 @@ http:
       entrypoints:
         - webexternalunsecure
       middlewares:
-        - hermes-meta-auth
+#        - hermes-meta-auth
         - crowdsec@file
       service: hermes-dashboard-meta-svc
       tls: {}
