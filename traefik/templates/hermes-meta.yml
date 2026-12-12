@@ -1,0 +1,23 @@
+http:
+  routers:
+    hermes-dashboard-meta:
+      rule: "Host(`meta.icat.com.tr`)"
+      entrypoints:
+        - webexternalunsecure
+      middlewares:
+        - hermes-meta-auth
+        - crowdsec@file
+      service: hermes-dashboard-meta-svc
+      tls: {}
+
+  middlewares:
+    hermes-meta-auth:
+      basicAuth:
+        users:
+          - "meta:$$apr1$$1Ctp6Xsp$$cQMYvDqAJeBxePScW56Fw0"
+
+  services:
+    hermes-dashboard-meta-svc:
+      loadBalancer:
+        servers:
+          - url: "http://172.16.1.151:9119"
