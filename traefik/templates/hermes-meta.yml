@@ -21,3 +21,4 @@ http:
       loadBalancer:
         servers:
           - url: "http://172.16.1.151:9119"
+        passHostHeader: true
