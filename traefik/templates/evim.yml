@@ -6,8 +6,7 @@ http:
         - webexternalunsecure
       middlewares:
         - crowdsec@file
-      service: homeassistant-evim-svc
-      tls: {}
+      service: homeassistant-evim-svc    
 
   services:
     homeassistant-evim-svc:
