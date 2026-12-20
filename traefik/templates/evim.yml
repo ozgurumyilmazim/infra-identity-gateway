@@ -1,0 +1,17 @@
+http:
+  routers:
+    homeassistant-evim:
+      rule: "Host(`${HOMEASSISTANT_EXT_DOMAIN}`)"
+      entrypoints:
+        - webexternalunsecure
+      middlewares:
+        - crowdsec@file
+      service: homeassistant-evim-svc
+      tls: {}
+
+  services:
+    homeassistant-evim-svc:
+      loadBalancer:
+        servers:
+          - url: "http://${HOMEASSISTANT_INT_IP}"
+        passHostHeader: true
